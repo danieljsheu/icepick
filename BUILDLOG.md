@@ -56,6 +56,7 @@ Symbol shortcuts:
 | M | Move part |
 | Esc | Cancel current tool |
 | E | Edit properties of part |
+
 In summary, KiCad's schematic phase is where all the electrical connections are drawn. Symbols are the visual representations of the parts being used and the schematic is how they connect to each other. The ERC (Electrical Rules Check) checks if the schematically works electrically, but cannot detect user-based actions, such as using the wrong resistor.
 
 ## 23/12/2026 First Lattice Hardware Checklist 
@@ -194,7 +195,7 @@ After inputs change to 11, Y outputs 0, however there is no rising clock edge so
 
 All questions correct! 5/5 
 
-Conclusion: 
+Conclusion:\
 A LUT (Lookup Table) is a type of memory that stores the output of some truth table. A flip-flop is also a type of memory, however it can only change on a specified clock edge (usually rising clock edge). The bitstream is a stream of bits that contains data, information, or commands. The flash is needed for the FPGA as it does not actively store the configuration, meaning it needs an external flash to reassign each cell upon starting up.
 SPI (Serial Peripheral Interface) uses four lines, MISO, MOSI, CLK, and CS, with MISO receiving the bitstream from the peripheral, MOSI sending the command to the peripheral, CLK driving the bitstream, and CS indicating when transfer is to start.	
 
@@ -204,3 +205,89 @@ Branch: a pointer to a certain commit. Allows user to test or implement new code
 Revert: reverts to a previous commit LOCALLY. Specified by ^ (previous commit) and ~# (# specified commits earlier from HEAD)\
 Reset: resets remote repo to a previous commit. Specified by ^ (previous commit) and ~# (# specified commits earlier from HEAD)\
 
+## 26/12/2026 - Datasheets, Packages, Logic Levels, Pull-up/down Resistors
+
+What are the first two sections a datasheet usually contains?\
+The first two sections are typically the summary page, with the function, features, and block diagrams, and the pinout.
+
+What does the tutorial say absolute maximum ratings are?\
+Absolute maximum ratings are the limits beyond which the part can be damaged. They are essentially the edge of the cliff that the part can take, before suffering permanent damage. The functionality of the device at these conditions is no longer promised.
+
+Name three sections that come after the electrical specification tables.\
+The graphs, timing diagrams, application notes, and even ordering information can be found after the electrical specification tables.
+
+W25Q32JV Datasheet Revision: Version J 23/12/2024\
+General Description pg. 4\
+Features pg. 4\
+Package Types and Pin Configurations pg. 5\
+Pin Descriptions pg. 9\
+BLock Diagram pg. 10\
+Functional Descriptions pg. 11\
+Status and Configuration Registers pg. 13\
+Instructions pg. 21\
+Electrical Characteristics pg. 59\
+Package Specifications pg. 67\
+Ordering Information pg. 78\
+Revision History pg. 81\
+
+VCC Absolute Max: -0.6V to 4.6V (pg. 59)\
+Recommended Operating Range: 3.0V to 3.6V (FR = 133MHz, fR = 50MHz)\
+
+V_OH = VCC - 0.2\
+V_OL = 0.2V\
+V_IH = VCC x 0.7\
+V_IL = -0.5V\
+NM_H = VCC - 0.2 - (VCC x 0.7) = 0.3xVCC - 0.2\
+NM_L = -0.5 - 0.2 = -0.7V\
+
+/CS has a pull-up resistor to the supply, and nothing else drives it. Is the chip selected?\
+No, the chip is not selected. Since the chip select pin is active low (has / in the /CS) then it is not selected when it is in its idle state of high.
+
+Pinouts:
+| Number | Name | Function |
+| --- | --- | --- |
+| 1 | /CS | Chip Select Input for SPI |
+| 2 | DO (IO1) | Data Output (I/O 1)
+| 3 | /WP (IO2) | Write Protect Input (I/O 2)
+| 4 | GND | Ground |
+| 5 | DI (IO 0) | 
+| 6 | CLK | Serial Clock Input |
+| 7 | /HOLD or /RESET | Hold or Reset Input (I/O 3)
+| 8 | VCC | Power Supply |
+
+W25Q32JV Breakdown:\
+W25Q: Windbond Serial Flash Family
+32J: 32Mbit density
+V: 2.7V to 3.6V
+SS: 8-pin SOIC 208-mil
+I: -40 to 85 °C Operating Range
+Q: Green Package
+
+Problems:\
+ExampleChip EX-400 has an absolute maximum $V_{CC}$ of $4.0\,\text{V}$ and a recommended range of $2.7\,\text{V}$ to $3.6\,\text{V}$ (example values). (a) Which range do you design to? Write the two voltages. (b) Can you run the part at $3.8\,\text{V}$?\
+(a) The range to design to should be 2.7V to 3.6V.\
+(b) No, the part cannot be run at 3.8V. Although it is under the absolute maximum of 4V, it is outside the recommended range.\
+
+A part (example values) has $V_{OH}$ min $2.9\,\text{V}$, $V_{IH}$ min $2.3\,\text{V}$, $V_{IL}$ max $1.0\,\text{V}$ and $V_{OL}$ max $0.2\,\text{V}$. Find $NM_H$ and $NM_L$ in $\text{V}$.\
+NM_H = 2.9 - 2.3 = 0.6V\
+NM_L = 1V - 0.2V = 0.8V\
+
+A $3.3\,\text{V}$ supply feeds a pin through a pull-up resistor. A switch connects the pin to ground. (a) With a $4.7\,\text{k}\Omega$ pull-up, find the current through the switch when it is closed, in $\text{mA}$. (b) Find the current with a $47\,\text{k}\Omega$ pull-up instead, in $\text{mA}$.
+I = V / R = 3.3 / 4700 = 0.7 mA\
+I = V / R = 3.3 / 47000 = 0.07 mA\
+
+Two $10\,\text{k}\Omega$ resistors, each marked $\pm 1$ percent, form a divider from a $3.3\,\text{V}$ supply. Find the lowest and the highest possible $V_{out}$ at the junction, in $\text{V}$ to two decimal places.
+The two resistor values would be 10.1K ohm, 9.9K ohm.
+Lowest V_out: 3.3 x 9.9/(10.1 + 9.9) = 1.63V\
+Highest V_out: 3.3 x 10.1 / (9.9 + 10.1) = 1.67V\
+
+A sensor module (example values) has a recommended supply of $3.0\,\text{V}$ to $5.0\,\text{V}$. At $5.0\,\text{V}$ its output has $V_{OH}$ min $4.1\,\text{V}$ and $V_{OL}$ max $0.3\,\text{V}$. The next chip has $V_{IH}$ min $3.5\,\text{V}$ and $V_{IL}$ max $1.2\,\text{V}$. (a) Find $NM_H$ and $NM_L$ in $\text{V}$. (b) Can the module drive the chip when it runs at $5.0\,\text{V}$?\
+(a) NM_H = 4.1 - 3.5 = 0.6V\
+NM_L = 1.2 - 0.3 = 0.9V\
+(b) Since the recommended range is 3.0V to 5.0V, the module can drive the chip. Both margins are positive.\
+
+Conclusion:\
+Absolute maximum ratings depicts the edge of the cliff that the chip can operate on before suffering permanent damage. Operability and functionality are no longer promised at this point. Recommended operating conditions is the recommended operating ranges that the chip has been tested for. The noise margin formula (NMH = NOH - NIH, NML = NIL - NOL) gives the margin of noise such that the driver and receiver still understand its highs and lows. Essentially the margin of voltage that guarentees that noise does not flip the reading or leave it floating.
+
+## 26/12/2026 Rev A Draft of Specifications
+Commits contain a snapshot of the files that were in the staging area. For this lesson, the Rev A specifications were committed and pushed. The datasheets were supposed to be pushed as well, however are not going to be pushed to the repo for distribution purposes.\
