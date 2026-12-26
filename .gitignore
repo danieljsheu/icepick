@@ -6,3 +6,4 @@ hdl/*.json
 hdl/*.asc
 hdl/*.bin
 *.vcd
+docs/datasheets/*.pdf
