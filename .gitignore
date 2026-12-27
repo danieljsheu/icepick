@@ -7,3 +7,9 @@ hdl/*.asc
 hdl/*.bin
 *.vcd
 docs/datasheets/*.pdf
+*:Zone.Identifier
+
+# KiCad local files
+.history/
+*.bak
+*.lck

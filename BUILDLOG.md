@@ -289,5 +289,29 @@ NM_L = 1.2 - 0.3 = 0.9V\
 Conclusion:\
 Absolute maximum ratings depicts the edge of the cliff that the chip can operate on before suffering permanent damage. Operability and functionality are no longer promised at this point. Recommended operating conditions is the recommended operating ranges that the chip has been tested for. The noise margin formula (NMH = NOH - NIH, NML = NIL - NOL) gives the margin of noise such that the driver and receiver still understand its highs and lows. Essentially the margin of voltage that guarentees that noise does not flip the reading or leave it floating.
 
-## 26/12/2026 Rev A Draft of Specifications
+## 26/12/2026 -  Rev A Draft of Specifications
 Commits contain a snapshot of the files that were in the staging area. For this lesson, the Rev A specifications were committed and pushed. The datasheets were supposed to be pushed as well, however are not going to be pushed to the repo for distribution purposes.\
+
+## 27/12/2026 - Custom Symbol: W25Q32
+
+Which sub-section explains how to add pins on the grid?\
+The sub-section "Symbol pins" indicates how to add pins, through the __Add a pin__ button. Using "Insert" will repeat the last action, so you do not need to remake a new pin.
+
+Which sub-section covers drawing the symbol body?\
+The "Symbol graphics" sub-section covers how to draw the symbol body. The example covers using the circle and line tools to resemble a switch.
+
+Which section explains library and library table basics?\
+The "Library and library table basics" section covers how the libray and library table works. It explains how a library holds symbols or footprints, and how the library table shows each available library.
+
+Symbol Creation: W25Q32\
+/CS (Pin 1) - Input as specified on datasheet\
+DO(IO1) (Pin 2) - Bidirectional (IO pin)\
+/WP(IO2) (Pin 3) - Bidirectional (IO pin)\
+GND (Pin 4) - Power Input as specified on datasheet\
+DI(IO0) (Pin 5) - Bidiretional (IO pin)\
+CLK (Pin 6) - Input as specified on datasheet\
+/HOLD(IO3) (Pin 7) - Bidirectional (IO pin)\
+VCC (Pin 8) - Power Input as specified on datasheet\
+
+Conclusion:\
+The symbol is the schematic representation of the component, while the footprint is the copper pad configuration that the component will be housed on. Assigning a footprint to a symbol is what translates the symbol pin to the copper pad.
