@@ -380,3 +380,58 @@ y3 = 0.635mm\
 y4 = 1.905mm\
 
 
+## 28/12/2026 iCE40UP5K-SG48 Stock
+
+| Pin Number | What does it hold? |
+| --- | --- |
+| 1 | VCC_IO2 |
+| 2 | IOB_6a |
+| 3 | IOB_9b |
+| 4 | IOB_8a |
+| 5 | VCC (core logic) |
+| 6 | IOB_13b |
+| 7 | CDONE (SPI Config) |
+| 8 | ~{CRESET} (SPI Config) |
+| 9 | IOB_16a |
+| 10 | IOB_18a |
+| 11 | IOB_20a |
+| 12 | IOB_22a |
+| 13 | IOB_24a |
+| 14 | IOB_32a_SPI_SO (SPI MOSI) |
+| 15 | IOB_34a_SPI_SCK (SPI CLK) |
+| 16 | IOB_35b_SPI_SS (/CS) |
+| 17 | IOB_33b_SPI_SI (SPI MISO) |
+| 18 | IOB_31b | 
+| 19 | IOB_29b |
+| 20 | IOB_25b_G3 |
+| 21 | IOB_23b |
+| 22 | SPI_VCCIO1 (SPI VCC 3.3V) |
+| 23 | IOT_37a |
+| 24 | VPP_2V5 (Programming 2.5V) |
+| 25 | IOT_36b |
+| 26 | IOT_39a |
+| 27 | IOT_38b |
+| 28 | IOT_41a |
+| 29 | VCCPLL |
+| 30 | VCC |
+| 31 | IOT_42b |
+| 32 | IOT_43a |
+| 33 | VCCIO_0 |
+| 34 | IOT_44b |
+| 35 | IOT_46b_G0 |
+| 36 | IOT_48b |
+| 37 | IOT_45a_G1 |
+| 38 | IOT_50b | 
+| 39 | RGB0 | 
+| 40 | RGB1 |
+| 41 | RGB2 | 
+| 42 | IOT_51a |
+| 43 | IOT_49a |
+| 44 | IOB_3b_G6 |
+| 45 | IOB_5b | 
+| 46 | IOB_0a |
+| 47 | IOB_2a |
+| 48 | IOB_4a |
+| 49 | GND |
+
+Fixed symbol overlapping pins 5 and 30 (VCC) and 30 being a passive pin (changed to power input). Double checked all power rail types (Power Input) and SPI pins. 
