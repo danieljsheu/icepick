@@ -315,3 +315,16 @@ VCC (Pin 8) - Power Input as specified on datasheet\
 
 Conclusion:\
 The symbol is the schematic representation of the component, while the footprint is the copper pad configuration that the component will be housed on. Assigning a footprint to a symbol is what translates the symbol pin to the copper pad.
+
+## 27/12/2026 - Power Rails and Budgeting
+
+Why does the chip have several rails?\
+The chip has several rails as every component runs on different voltages. The core part of the FPGA runs on 1.2V, while the SPI communication needs 3.3V.
+
+What is the power-up order?\ 
+The power up order is the order in which rails have to be powered on to ensure the board functions properly. The order for this board will be the 1.2V first (VCC and VCCPLL) then the 3.3V (SPI_VCC, VPP2V5, VCCIO#). EAch must be above 0.5V before the next rail in the sequence starts.
+
+What would you measure first if the board did nothing on the first power-up?\
+The first thing would be to measure the 1.2V rail to ensure the core of the FPGA works first. If the 1.2V rail is not properly connected, then every other part of the power-up sequence will not work as intended.
+
+

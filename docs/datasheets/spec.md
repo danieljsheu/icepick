@@ -24,3 +24,57 @@ Expansion was missing, and instead was treated as I/O pins for peripherals\
 Indicators was missing, should be used to indicate board state\
 Test points were missing, instead had UART as debugging interface\
 Mechanical was missing, should just be the board itself\
+
+## Power Rails
+
+| Rail | Min | Nominal | Max | Unit | What it powers | Page |
+| --- | --- | --- | --- | --- | --- | --- |
+| VCC | 1.14 | 1.2 | 1.26 | V | Core Supply Voltage | 29 |
+| VCCPLL | 1.14 | 1.2 | 1.26 | V | PLL Supply Voltage | 29 |
+| SPI_VCCIO1 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage (SPI) | 29 |
+| VCCIO_0 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 |
+| VCCIO_2 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 |
+| VPP_2V5 | 2.3 | 2.5 to 3.3 | 3.46 | V | Programming and Operating Supply Voltage (Master SPI Configuration) | 29 |
+
+Pulled from FPGA-DS-02008
+
+## Power-Up Sequence
+
+1. VCC and VCCPLL
+2. SPI_VCC
+3. VPP_2V5
+
+The voltage rail sequence is
+1. 1.2V (VCC and VCCPLL)
+2. 3.3V (SPI_VCC, VPP2V5, VCCIO#)
+
+A supply counts as up at a minimum of 0.5V. This must be met before any subsequent powering following the sequence.
+
+## Decoupling
+| Rail | Capacitor values and counts | Page |
+| VCC | 4.7 µF + 100 nF per pin | 8 |
+| VCCPLL | 100 Ω + 4.7 µF + 100 nF per pin | 8 |
+| SPI_VCCIO1 | 4.7 µF + 100 nF per pin | 8 |
+| VCCIO_0 | 4.7 µF + 100 nF per pin | 8 |
+| VCCIO_2 | 4.7 µF + 100 nF per pin | 8 |
+| VPP_2V5 | 4.7 µF + 100 nF per pin | 8 |
+
+The VCCPLL has an 100Ω resistor in series to the 1.2V rail, and a 4.7 µF and 100 nF per pin in parallel. The document notes that the GNDPLL should not be connected to the board's system ground, except when a particular iCE40 device does not have a dedicated GNDPLL pin. Even if PLL is not utilized, the filter should remain.
+
+## Current Budget
+
+| Rail | Consumer | Current | Max or typ | Kind of number | Page |
+|---|---|---|---|---|---|
+| 1.2V | FPGA core | 15 mA | max | estimate (12 mA typ startup peak) | 32 |
+| 3.3V | FPGA I/O, SPI, VPP | 15 mA | max | estimate (13.5 mA typ startup peak) | 32 |
+| 3.3V | Flash | 25 mA | max | datasheet | 61 |
+| 3.3V | Oscillator | 10 mA | max | estimate | N/A |
+| 3.3V | User LEDs (3 x 2 mA) | 6 mA | max | estimate | N/A |
+| 3.3V | RGB LED (3 x 4 mA) | 12 mA | max | estimate | 27 |
+| 3.3V | Power LED | 1 mA | max | estimate | N/A |
+
+Using a 25% margin:\
+I_1.2 = 15 * 1.25 = 19mA\
+I_3.3 = 69 * 1.25 = 86mA\
+
+The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 already takes up 9mA peak current on startup, which means it does not account for the clock or logic running.\
