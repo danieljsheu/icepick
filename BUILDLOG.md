@@ -352,3 +352,31 @@ CRESET_B: is active low, tells FPGA when to reset.\
 CDONE: tells FPGA when configuration is complete.\
 SPI_SS_B: is active low, configures FPGA to be controller or peripheral. Is also the /CS pin.\
 
+## 28/12/2026 - W25Q32 Custom Footprint
+
+W25Q32 SOIC-8 Dimensions
+
+| Symbol | Min | Nom | Max | Unit |
+| --- | --- | --- | --- | --- |
+| e (pitch) | --- | 1.27 BSC | --- | mm |
+| H (tip to tip) | 7.7 | 7.9 | 8.1 | mm |
+| b (lead width) | 0.35 | 0.42 | 0.48 | mm |
+| L (foot length) | 0.5 | 0.65 | 0.8 | mm |
+| E (body width) | 5.18 | 5.28 | 5.38 | mm |
+
+Which body width does the drawing show for the package you decoded?\
+The body width shows a nominal 5.28mm body width.
+
+What is the lead pitch, and in which table is it stated?\
+Lead pitch 1.27mm in the same table.
+
+Does the drawing give a recommended land pattern, and on what page?\
+no, the datasheet has no recommended land pattern.
+
+Pad Positions\
+y1 = -1.905mm\
+y2 = -0.635mm\
+y3 = 0.635mm\
+y4 = 1.905mm\
+
+
