@@ -27,14 +27,14 @@ Mechanical was missing, should just be the board itself\
 
 ## Power Rails
 
-| Rail | Min | Nominal | Max | Unit | What it powers | Page |
-| --- | --- | --- | --- | --- | --- | --- |
-| VCC | 1.14 | 1.2 | 1.26 | V | Core Supply Voltage | 29 |
-| VCCPLL | 1.14 | 1.2 | 1.26 | V | PLL Supply Voltage | 29 |
-| SPI_VCCIO1 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage (SPI) | 29 |
-| VCCIO_0 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 |
-| VCCIO_2 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 |
-| VPP_2V5 | 2.3 | 2.5 to 3.3 | 3.46 | V | Programming and Operating Supply Voltage (Master SPI Configuration) | 29 |
+| Rail | Min | Nominal | Max | Unit | What it powers | Page | Pin Numbers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| VCC | 1.14 | 1.2 | 1.26 | V | Core Supply Voltage | 29 | 5 and 30 |
+| VCCPLL | 1.14 | 1.2 | 1.26 | V | PLL Supply Voltage | 29 | 29 |
+| SPI_VCCIO1 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage (SPI) | 29 | 22 |
+| VCCIO_0 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 | 33 |
+| VCCIO_2 | 1.2 | 1.8 to 3.3 | 3.46 | V | I/O Driver Supply Voltage | 29 | 1 |
+| VPP_2V5 | 2.3 | 2.5 to 3.3 | 3.46 | V | Programming and Operating Supply Voltage (Master SPI Configuration) | 29 | 24 |
 
 Pulled from FPGA-DS-02008
 
@@ -78,3 +78,16 @@ I_1.2 = 15 * 1.25 = 19mA\
 I_3.3 = 69 * 1.25 = 86mA\
 
 The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 already takes up 9mA peak current on startup, which means it does not account for the clock or logic running.\
+
+## Configuration Pins
+
+| Pin name | What it does | Driven by (normal operation) | Driven by (during programming) | Termination | Reason | Pin Number |
+| --- | --- | --- | --- | --- | --- | --- |
+| CRESET_B | Reset/indicate configuration start | none | Programmer | pull-up | CRESET must be active low (high when idle) | 8 |
+| CDONE | Indicate when configuration finishes | FPGA | FPGA | pull-up | CDONE is open-drain, so it needs a pull-up | 7 |
+| SPI_SS_B | Set FPGA state (master/slave) / /CS | FPGA | Programmer | pull-up | FPGA is controller/master only if pin is high during config | 16 |
+| SPI_SCK | I/O Clock | FPGA  | Programmer | pull-up | Keep clock cycle steady (recommended by datasheet) | 15 |
+| SPI_SI | SPI Input | Flash | Flash | none | connected to flash | 17 |
+| SPI_SO | SPI Output | FPGA | Programmer | none | connected to flash | 14 |
+| RGB LED | Indicator LED | FPGA | None | --- | --- | 39, 40, 41 |
+| 12 MHz Clock | Clock | Oscillator | Oscillator | --- | --- | 35 |

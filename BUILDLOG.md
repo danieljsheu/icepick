@@ -328,3 +328,27 @@ What would you measure first if the board did nothing on the first power-up?\
 The first thing would be to measure the 1.2V rail to ensure the core of the FPGA works first. If the 1.2V rail is not properly connected, then every other part of the power-up sequence will not work as intended.
 
 
+## 27/12/2026 - Configuration Pins
+
+Initial Guesses:\
+I expect the FPGA to be the master when SPI_SS_B is held low at power-up, because the flash memory (W25Q32JV) acts as the slave that sends the bitstream.\
+I expect a voltmeter on CDONE while CRESET_B is low to read low, because CRESETB is active low, meaning nothing configures and CDONE should not report high as no configuration is sent or finished.\
+
+What level must SPI_SS_B have when configuration starts for the chip to read its own flash?\
+SPI_SS_B must be HIGH in order to let the FPGA read its own flash. If held in the wrong way, the FPGA configures as the slave, and never reads any flash so it does not boot on its own.
+
+What does the document say CDONE does after configuration succeeds?\
+After configuration succeeds, CDONE must be held HIGH in order for the chip to recognize that configuration is complete.
+
+Which four pins does the document list as the SPI pins?\
+IOB34a: SPI_SCK (CLK)\
+IOB32a: SPI_SO (MOSI)\
+IOB33b: SPI_SI (MISO)\
+IOB35b: SPI_SS (/CS)\
+
+Conclusion:\
+What do the three configuration pins do?\
+CRESET_B: is active low, tells FPGA when to reset.\
+CDONE: tells FPGA when configuration is complete.\
+SPI_SS_B: is active low, configures FPGA to be controller or peripheral. Is also the /CS pin.\
+
