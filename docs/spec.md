@@ -79,6 +79,9 @@ I_3.3 = 69 * 1.25 = 86mA\
 
 The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 already takes up 9mA peak current on startup, which means it does not account for the clock or logic running.\
 
+Total from 5 V: about 105 mA for the board, plus 200 mA allowed for two PMODs, about 305 mA.\
+Fuse: 500 mA hold. It must be above the total, and the rest is margin for heat.\
+
 ## Configuration Pins
 
 | Pin name | What it does | Driven by (normal operation) | Driven by (during programming) | Termination | Reason | Pin Number |
@@ -116,6 +119,12 @@ The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 a
 | Runs from 5V battery | Linear / Switching Regulator | Linear | Due to board size, want to minimize electrical noise caused by regulator |
 | 3V3 Rail Delay | Nothing / 10k ohm + 1uF + Enable Delay | 10k ohm + 1uF + Enable Delay (LDO with EN) | Resistor, Capacitor, and Delay should guarentee 3V3 starts after 1V2 has finished | 
 | VPP_2V5 Filter | Diode / Nothing | Nothing | in Lattice, the diode is used to help with signal strength, however our board boots from flash so no diode is needed |
+
+### TVS diode on +5V
+- Context: the polyfuse limits current but does not stop voltage spikes.
+- Options: no protection, or a TVS diode after the fuse.
+- Choice: SMF5.0A from +5V to GND.
+- Why: cheap protection against static and plug-in spikes on the USB connector.
 
 ## Pin Crosscheck
 
