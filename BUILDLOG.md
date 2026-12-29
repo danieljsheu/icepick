@@ -498,3 +498,43 @@ SG48 - Package (48 pin QFN)
 I - Industrial
 
 Temperature Grade: IND (−40 °C to +85 °C) Industrial Grade
+
+## 29/12/2026 USB-C Power Entry
+
+Which resistor does the sink place on each CC pin, and where does the other end go?\
+The sink pulls both pins to ground by a pull-down resistor. One end is where the cable joins, and the other end is connected to GND.
+
+What is the value of that resistor?\
+The resistor has a value of 5.1k ohm.
+
+Why does each CC pin need its own resistor, rather than one for both?\
+Connecting both CC pins to one resistor makes two circuits try to live in the same net. Each CC pin needs its own pull-down to recognize that a peripheral has been connected, and its orientation.
+
+USB-C Power in:\
+LCSC Part #: C456012\
+MPN: TYPE-C 6P\
+Datasheet: https://www.lcsc.com/datasheet/C456012.pdf\
+https://www.lcsc.com/product-detail/C2765186.html?s_z=n_q_p_USB-C%2520POwer%2520only\
+
+Resettable Polyfuse:\
+LCSC Part #: C210831\
+MPN: MF-USMF050-2\
+Datasheet: https://www.lcsc.com/datasheet/C210831.pdf\
+https://www.lcsc.com/product-detail/C210831.html?s_z=s_c_PTC%2520Resettable%2520Fuses\
+
+Added TVS Diode for Voltage Spike protection: was not in previous lessons. Polyfuse protects current spikes, TVS diode for voltage.
+
+TVS Diode:\
+LCSC Part #: C3035812\
+MPN: SMF5.0A\
+Datasheet: https://www.lcsc.com/datasheet/C3035812.pdf\
+https://www.lcsc.com/product-detail/C3035812.html?s_z=n_q_C3035812&globalKeyword=C3035812\
+
+
+Capcitor Values:\
+C = It / V = 0.1 * 10^-5 / 0.1 = 10uF\ 
+https://jlcpcb.com/partdetail/14236-CL31A106KBHNNNE/C13585\
+
+Resistors:\
+https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186\
+
