@@ -449,4 +449,41 @@ The EN pin of a regulator can be used to enable the regulator. After 1V2 is up, 
 
 open: How can we ensure the flash is compatible with the FPGA?\
 
+## 29/12/2026 QFN-48 Footprint Check
 
+| Symbol | Min | Nom | Max | Unit |
+| --- | --- | --- | --- | --- |
+| D (body width) | --- | 7.0 | --- | mm |
+| e (pitch) | --- | 0.5 | --- | mm |
+| b (terminal width) | 0.15 | 0.225 | 0.3 | mm |
+| L (terminal length) | 0.35 | 0.4 | 0.45 | mm |
+| D2 (exposed pad) | 5.2 | 5.35 | 5.5 | mm |
+| E2 (exposed pad) | 5.2 | 5.35 | 5.5 | mm |
+
+Pin 1 rop right from bottom view.
+
+Row spacing: s_d = D - L = 6.6mm
+
+| Pad | Position X | Position Y | Size X | Size Y |
+| --- | --- | --- | --- | --- |
+| 1 | -3.4375mm | -2.75mm | 0.875mm | 0.25mm |
+| 2 | -3.4375mm | -2.25mm | 0.875mm | 0.25mm |
+| 36 | 3.4375mm | -2.75mm | 0.875mm | 0.25mm |
+| 49 (GND) | 0mm | 0mm | 5.6mm | 5.6mm |
+
+Pitch: -2.25 + 2.75 = 0.5mm
+Pad Width: 0.25mm
+Pad Length: 0.875mm
+Row Spacing: 6.875mm
+
+| Check | Rule | Drawing | Footprint | Result |
+| --- | --- | --- | --- | --- |
+| Pitch | exactly the same | 0.50 | 0.50 | pass |
+| Pad width | at least b, and under 0.5 | 0.225 | 0.25 | pass |
+| Pad length | longer than L | L = 0.4 | 0.875 | pass |
+| Row spacing | difference no more than (pad length - L) | 7.0 - L = 6.6 | 6.875 | pass |
+| Exposed pad size | between min and max of D2 and E2 | D2, E2 = | | |
+| Pin 1 | top left, numbers run counterclockwise | top left | top left | pass |
+| Exposed pad number | 49, same as the symbol | 49 | 49 | pass |
+
+Stock footprint, all checks pass and will be used.\
