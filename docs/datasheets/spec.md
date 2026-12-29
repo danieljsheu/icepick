@@ -91,3 +91,28 @@ The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 a
 | SPI_SO | SPI Output | FPGA | Programmer | none | connected to flash | 14 |
 | RGB LED | Indicator LED | FPGA | None | --- | --- | 39, 40, 41 |
 | 12 MHz Clock | Clock | Oscillator | Oscillator | --- | --- | 35 |
+
+## Reference Comparison
+
+| Row | Lattice | iCEBreaker | Agree? | IcePick | Why |
+| --- | --- | --- | --- | --- | --- |
+| Input power | Mini USB-B, 5V | USB-C, 5V | no | USB-C, 5V | Follows iCEBreaker, USB-C more commonplace now |
+| 1.2 V regulator | LT3030 (Linear, dual output), | Linear, Input (5V), Output (3V3) | no | Separate regulators | Follows iCEBreaker |
+| 3.3 V regulator | LT3030 (Linear, dual output), | Linear, Input (5V), Output (1V2) | no | Separate regulators | Follows iCEBreaker |
+| Sequencing | nothing | 1V2 then 3V3, 10k ohm + 1uF  on EN 3V3, timed delay from 5V | no | 10k ohm R + enable | own choice, 10k ohm hardware delay + on input guarentee sequence order is followed |
+| VPP_2V5 | CDSU4148 Diode | 3V3 net with connector | no | 3V3 directly | own choice, booting straight from flash so no diode is needed |
+| VCCPLL filter | 10uF + 100nF in parallel with GND divide, 100ohm R | 100ohm R, with 10uF + 100nF in parallel with GND divide | yes | 100ohm, 10uF + 100nF in parallel | Follows both, as specified in datasheet |
+| CRESET_B | 10k ohm to 3V3, switch to GND | iCE_CRESET net, 10k ohm to 3V3, switch to GND | yes | 10k ohm to 3V3 + switch | Follows both |
+| CDONE | 2k2 ohm to 3V3, Green indicator LED | iCE_CDONE net, 2k2 ohm to 3V3, Blue indicator LED | yes | 2k2 ohm to 3V3 | Follows both, remove LED to avoid voltage sag |
+| SPI_SS_B | 10k ohm pull-up to 3V3 | 10k ohm pull-up to 3V3 | yes | 10k ohm pull-up to 3V3 | follows both, by pin configs must be high at reset |
+| Flash part | N25Q032A13ESC40F | W25Q128JV-DTR | no | W25Q32 | own choice, 32Mbit is plenty for this design and cheap |
+| Clock source | 12MHz Oscillator (FTDI_CLK) | 12MHz Oscillator (FTDI_CLK) | yes | 12MHz | Follows both, to pin 35 |
+| Programming interface | FT2232H FTDI | FT2232H FTDI | yes | 2x5 header External Programmer | Own choice, removing USB data makes board simpler and cheaper |
+
+## Decision Records
+
+| Context | Options | Choice | Why |
+| --- | --- | --- | --- |
+| Runs from 5V battery | Linear / Switching Regulator | Linear | Due to board size, want to minimize electrical noise caused by regulator |
+| 3V3 Rail Delay | Nothing / 10k ohm + 1uF + Enable Delay | 10k ohm + 1uF + Enable Delay (LDO with EN) | Resistor, Capacitor, and Delay should guarentee 3V3 starts after 1V2 has finished | 
+| VPP_2V5 Filter | Diode / Nothing | Nothing | in Lattice, the diode is used to help with signal strength, however our board boots from flash so no diode is needed |

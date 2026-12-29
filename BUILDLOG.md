@@ -435,3 +435,18 @@ y4 = 1.905mm\
 | 49 | GND |
 
 Fixed symbol overlapping pins 5 and 30 (VCC) and 30 being a passive pin (changed to power input). Double checked all power rail types (Power Input) and SPI pins. 
+
+## 28/12/2026 - Comparing Reference Boards
+
+Questions:\
+What are nets and how do they function?\
+Nets are essentially how components connect to each other and what for. Each net stops when it connects to a component, however a net can be connected to as many components as you wish. An example is a 3V3 net, indicating that anything on the net is connected to 3V3.
+
+open: What does the VPP_2V5 pin do?\
+
+Aside from a manual delay for the 3V3 rail, how can we design the delay into the board?\
+The EN pin of a regulator can be used to enable the regulator. After 1V2 is up, it can feed the EN of the 3V3 regulator. iCEBreaker uses a 10k ohm and 1uF Capacitor straight to 5V to have a ~0.0001s delay, but the enable pin is safer.
+
+open: How can we ensure the flash is compatible with the FPGA?\
+
+
