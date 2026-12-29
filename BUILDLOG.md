@@ -487,3 +487,14 @@ Row Spacing: 6.875mm
 | Exposed pad number | 49, same as the symbol | 49 | 49 | pass |
 
 Stock footprint, all checks pass and will be used.\
+
+## 29/12/2026 FPGA Symbol Cross-check
+
+Ordering Information:\
+iCE40UP5k-SG48I\
+iCE40UP - FPGA Family
+5k - Logic Cell count (5280 cells)
+SG48 - Package (48 pin QFN)
+I - Industrial
+
+Temperature Grade: IND (−40 °C to +85 °C) Industrial Grade

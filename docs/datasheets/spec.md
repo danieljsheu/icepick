@@ -116,3 +116,61 @@ The least trusted estimate in the budget is FPGA I/O, SPI, VPP. The SPI_VCCIO1 a
 | Runs from 5V battery | Linear / Switching Regulator | Linear | Due to board size, want to minimize electrical noise caused by regulator |
 | 3V3 Rail Delay | Nothing / 10k ohm + 1uF + Enable Delay | 10k ohm + 1uF + Enable Delay (LDO with EN) | Resistor, Capacitor, and Delay should guarentee 3V3 starts after 1V2 has finished | 
 | VPP_2V5 Filter | Diode / Nothing | Nothing | in Lattice, the diode is used to help with signal strength, however our board boots from flash so no diode is needed |
+
+## Pin Crosscheck
+
+Reference: Lattice iCE40UP5K Pinout, revision 1.1. Compared by script.
+
+| Pin | Name | Ref name | Verdict |
+| --- | --- | --- | --- |
+| 1 | VCCIO_2 | VCCIO_2 | tick |
+| 2 | IOB_6a | IOB_6a | tick |
+| 3 | IOB_9b | IOB_9b | tick |
+| 4 | IOB_8a | IOB_8a | tick |
+| 5 | VCC | VCC | tick |
+| 6 | IOB_13b | IOB_13b | tick |
+| 7 | CDONE | CDONE | tick |
+| 8 | CRESET (barred) | creset_b | NOTE: (b) naming only, bar and _b both mean active low |
+| 9 | IOB_16a | IOB_16a | tick |
+| 10 | IOB_18a | IOB_18a | tick |
+| 11 | IOB_20a | IOB_20a | tick |
+| 12 | IOB_22a | IOB_22a | tick |
+| 13 | IOB_24a | IOB_24a | tick |
+| 14 | IOB_32a_SPI_SO | IOB_32a_SPI_SO | tick |
+| 15 | IOB_34a_SPI_SCK | IOB_34a_SPI_SCK | tick |
+| 16 | IOB_35b_SPI_SS | IOB_35b_SPI_SS | tick |
+| 17 | IOB_33b_SPI_SI | IOB_33b_SPI_SI | tick |
+| 18 | IOB_31b | IOB_31b | tick |
+| 19 | IOB_29b | IOB_29b | tick |
+| 20 | IOB_25b_G3 | IOB_25b_G3 | tick |
+| 21 | IOB_23b | IOB_23b | tick |
+| 22 | SPI_VCCIO1 | SPI_Vccio1 | tick |
+| 23 | IOT_37a | IOT_37a | tick |
+| 24 | VPP_2V5 | VPP_2V5 | tick |
+| 25 | IOT_36b | IOT_36b | tick |
+| 26 | IOT_39a | IOT_39a | tick |
+| 27 | IOT_38b | IOT_38b | tick |
+| 28 | IOT_41a | IOT_41a | tick |
+| 29 | VCCPLL | VCCPLL | tick |
+| 30 | VCC | VCC | tick |
+| 31 | IOT_42b | IOT_42b | tick |
+| 32 | IOT_43a | IOT_43a | tick |
+| 33 | VCCIO_0 | VCCIO_0 | tick |
+| 34 | IOT_44b | IOT_44b | tick |
+| 35 | IOT_46b_G0 | IOT_46b_G0 | tick |
+| 36 | IOT_48b | IOT_48b | tick |
+| 37 | IOT_45a_G1 | IOT_45a_G1 | tick |
+| 38 | IOT_50b | IOT_50b | tick |
+| 39 | RGB0 | RGB0 | tick |
+| 40 | RGB1 | RGB1 | tick |
+| 41 | RGB2 | RGB2 | tick |
+| 42 | IOT_51a | IOT_51a | tick |
+| 43 | IOT_49a | IOT_49a | tick |
+| 44 | IOB_3b_G6 | IOB_3b_G6 | tick |
+| 45 | IOB_5b | IOB_5b | tick |
+| 46 | IOB_0a | IOB_0a | tick |
+| 47 | IOB_2a | IOB_2a | tick |
+| 48 | IOB_4a | IOB_4a | tick |
+| 49 | GND | GND (listed as Paddle) | NOTE: (b) naming only, same ground pad |
+
+iCEBreaker: no differences
